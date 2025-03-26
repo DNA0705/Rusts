@@ -1,12 +1,11 @@
 use ecstore::disk::error::clone_disk_err;
 use ecstore::disk::error::DiskError;
-
-use crate::policy;
+use policy::policy::Error as PolicyError;
 
 #[derive(thiserror::Error, Debug)]
 pub enum Error {
     #[error(transparent)]
-    PolicyError(#[from] policy::Error),
+    PolicyError(#[from] PolicyError),
 
     #[error("ecsotre error: {0}")]
     EcstoreError(common::error::Error),
