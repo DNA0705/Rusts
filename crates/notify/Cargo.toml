@@ -10,13 +10,12 @@ version.workspace = true
 default = ["webhook"]
 webhook = ["dep:reqwest"]
 mqtt = ["rumqttc"]
-kafka = ["dep:rdkafka"]
 
 [dependencies]
+rustfs-config = { workspace = true, features = ["constants", "notify"] }
 async-trait = { workspace = true }
 common = { workspace = true }
 ecstore = { workspace = true }
-lazy_static = { workspace = true }
 once_cell = { workspace = true }
 reqwest = { workspace = true, optional = true }
 rumqttc = { workspace = true, optional = true }
@@ -31,11 +30,6 @@ tokio = { workspace = true, features = ["sync", "net", "macros", "signal", "rt-m
 tokio-util = { workspace = true }
 uuid = { workspace = true, features = ["v4", "serde"] }
 snap = { workspace = true }
-
-
-# Only enable kafka features and related dependencies on Linux
-[target.'cfg(target_os = "linux")'.dependencies]
-rdkafka = { workspace = true, features = ["tokio"], optional = true }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["test-util"] }

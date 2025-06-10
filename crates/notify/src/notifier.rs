@@ -1,4 +1,4 @@
-use crate::config::notifier::EventNotifierConfig;
+use crate::config::EventNotifierConfig;
 use crate::Event;
 use common::error::{Error, Result};
 use ecstore::store::ECStore;
